@@ -28,11 +28,12 @@ def home():
         ON CONFLICT (id) DO NOTHING
     """)
 
-    conn.commit()
     cur.execute("""
-    INSERT INTO users VALUES (2, 'Nguyen Van A')
-    ON CONFLICT (id) DO NOTHING
-""")
+        INSERT INTO users VALUES (2, 'Nguyen Van A')
+        ON CONFLICT (id) DO NOTHING
+    """)
+
+    conn.commit()
 
     cur.execute("SELECT * FROM users")
     users = cur.fetchall()
