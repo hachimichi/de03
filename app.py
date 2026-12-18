@@ -33,6 +33,11 @@ def home():
         ON CONFLICT (id) DO NOTHING
     """)
 
+    cur.execute("""
+        INSERT INTO users VALUES (3, 'Tran Van B')
+        ON CONFLICT (id) DO NOTHING
+    """)
+
     conn.commit()
 
     cur.execute("SELECT * FROM users")
